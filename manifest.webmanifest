@@ -1,0 +1,16 @@
+{
+  "name": "Peraturan BPOM Nomor 26 Tahun 2026",
+  "short_name": "PerBPOM 26",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050f22",
+  "theme_color": "#0b2246",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
