@@ -148,8 +148,8 @@
 </main>
 
 <div class="player" id="player">
-  <video id="video" src="launching-ringkas-v5.mp4" preload="auto" playsinline controlslist="nodownload"></video>
-  <p class="error" id="error">Video tidak bisa diputar. Pastikan file launching-ringkas-v5.mp4 satu folder dengan halaman ini.</p>
+  <video id="video" src="launching-ringkas-v13-55dtk.mp4" preload="auto" playsinline controlslist="nodownload"></video>
+  <p class="error" id="error">Video tidak bisa diputar. Pastikan file launching-ringkas-v13-55dtk.mp4 satu folder dengan halaman ini.</p>
   <button type="button" class="close" id="close" aria-label="Tutup video">&times;</button>
 </div>
 
@@ -160,6 +160,10 @@
 (async () => {
   const label = document.getElementById('offline');
   if (!('serviceWorker' in navigator)) { label.textContent = 'Offline tidak didukung (perlu https)'; return; }
+  // versi baru selesai diunduh: muat ulang sekali agar langsung dipakai
+  if (navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
+  }
   label.textContent = 'Menyimpan untuk offline… jangan ditutup';
   try {
     const reg = await navigator.serviceWorker.register('sw.js');
@@ -168,9 +172,9 @@
       if (worker.state === 'redundant') label.textContent = 'Gagal menyimpan, muat ulang halaman';
     });
     await navigator.serviceWorker.ready;
-    if (!await caches.match('launching-ringkas-v5.mp4')) throw new Error('video belum tersimpan');
+    if (!await caches.match('launching-ringkas-v13-55dtk.mp4')) throw new Error('video belum tersimpan');
     navigator.storage?.persist?.();
-    label.textContent = '✓ Siap offline';
+    label.textContent = '✓ Siap offline · video 55 detik';
     setTimeout(() => label.classList.add('hide'), 5000);
   } catch (e) {
     label.textContent = 'Gagal menyimpan, muat ulang halaman';

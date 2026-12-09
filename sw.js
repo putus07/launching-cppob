@@ -1,6 +1,6 @@
 // Naikkan angka versi setiap kali index.html atau video diganti
-const CACHE = 'launching-v1';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.png', 'launching-ringkas-v5.mp4'];
+const CACHE = 'launching-v2';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.png', 'launching-ringkas-v13-55dtk.mp4'];
 
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE)
